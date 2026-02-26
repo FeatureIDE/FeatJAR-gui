@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<featJAR:FeatureModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:featJAR="http://www.example.org/featJAR" id=">18" name="@28e54626-d5ee-4ee9-84d0-fe956f064759">
+  <roots id="19" name="Root">
+    <features id="20" name="A" optional="true"/>
+  </roots>
+  <constraints id="21" name="@b66e0127-9210-4c1d-89ae-9ddb59cb7681"/>
+  <constraints id="New Constraint_null1" name="Newasdfdsafdsafdsafdsafsadfdsfdsfdsf Constraint0"/>
+  <constraints id="New Constraint_null1" name="New Constraint0"/>
+  <constraints id="New Constraint_null3" name="New Constraint2"/>
+</featJAR:FeatureModel>

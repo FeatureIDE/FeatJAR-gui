@@ -32,6 +32,7 @@ import de.featjar.feature.model.IFeatureModel;
 import de.featjar.feature.model.IFeatureTree;
 import de.featjar.feature.model.io.uvl.UVLFeatureModelFormat;
 import de.featjar.formula.structure.Expressions;
+
 import java.nio.file.Paths;
 
 public class Gui {
@@ -44,24 +45,60 @@ public class Gui {
         newFeatureModel.mutate().setDescription("awesome description");
         IFeature rootFeature = newFeatureModel.mutate().addFeature("root");
         IFeature childFeature = newFeatureModel.mutate().addFeature("child1");
+        IFeature childFeature2 = newFeatureModel.mutate().addFeature("child2");
+        IFeature childFeature3 = newFeatureModel.mutate().addFeature("child3");
+        IFeature childFeature4 = newFeatureModel.mutate().addFeature("child4");   
+        IFeature childchild2Feature = newFeatureModel.mutate().addFeature("child5");
+        IFeature childchild3Feature = newFeatureModel.mutate().addFeature("child6");
 
         IFeatureTree rootTree = newFeatureModel.mutate().addFeatureTreeRoot(rootFeature);
         IFeatureTree childTree = rootTree.mutate().addFeatureBelow(childFeature);
+        
+        rootTree.mutate().addFeatureBelow(childFeature2);
+        rootTree.mutate().addFeatureBelow(childFeature3);
+        rootTree.mutate().addFeatureBelow(childFeature4);
+        childTree.mutate().addFeatureBelow(childchild2Feature);
+        childTree.mutate().addFeatureBelow(childchild3Feature);
 
         IConstraint constraint1 = newFeatureModel.mutate().addConstraint(Expressions.True);
         IConstraint constraint2 = newFeatureModel.mutate().addConstraint(Expressions.True);
         IConstraint constraint3 = newFeatureModel.mutate().addConstraint(Expressions.False);
-
+        
         FeatJAR.log().message("\n" + Trees.traverse(rootTree, new TreePrinter()).get());
-
-        IFeatureModel loadedFeatureModel = IO.load(
+        
+        IFeatureModel loadedFeatureModel1 = IO.load(
+                	Paths.get("./src/main/java/de/featjar/gui/EMFxmls/example2.uvl"),
+                	new UVLFeatureModelFormat())
+        		.orElseThrow();
+        
+        IFeatureModel loadedFeatureModel2 = IO.load(
                         Paths.get("../formula/src/testFixtures/resources/formats/uvl/ABC-nAnBnC_01.uvl"),
                         new UVLFeatureModelFormat())
                 .orElseThrow();
-
+        
+	    IFeatureModel loadedFeatureModel3 = IO.load(
+	    		  		Paths.get("../formula/src/testFixtures/resources/formats/uvl/nA_01.uvl"),
+	    		  		new UVLFeatureModelFormat())
+	    		.orElseThrow();
+	    
         FeatJAR.log()
                 .message("\n"
-                        + Trees.traverse(loadedFeatureModel.getRoots().get(0), new TreePrinter())
+                        + Trees.traverse(loadedFeatureModel1.getRoots().get(0), new TreePrinter())
                                 .get());
+       
+        TranslatorToEMF.EMFTranslate(newFeatureModel);
+        TranslatorToEMF.EMFTranslate(loadedFeatureModel1);
+        TranslatorToEMF.EMFTranslate(loadedFeatureModel2);
+        TranslatorToEMF.EMFTranslate(loadedFeatureModel3);
+	    
+        IFeatureModel myChild = TranslatorFromEMF.FMTranslation("./src/main/java/de/featjar/gui/EMFxmls/My Model.featuremodel");
+        
+        if (myChild == null) {
+        	System.err.println("Failed to create FeatJAT-Model from EMF");
+        	return;
+        }
+        
+        IFeatureTree newRoot = myChild.getRoots().get(0);
+        FeatJAR.log().message("\n" + Trees.traverse(newRoot, new TreePrinter()).get());
     }
 }
